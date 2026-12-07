@@ -5,7 +5,7 @@ namespace TestProject1
     public sealed class WasteDeliveryTests
     {
 //2
-        [TestMethod]
+        [TestMethod] 
         public void Constructor_ValidData_SetsProperties()
         {
             WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper,30);
