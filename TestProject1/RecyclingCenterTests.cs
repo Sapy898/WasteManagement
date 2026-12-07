@@ -54,7 +54,7 @@ namespace WasteManagement.Tests
             _center.AddDelivery(delivery1);
             Assert.IsFalse(_center.AddDelivery(delivery2));
         }
-        //10
+//10
 
         [TestMethod]
         public void HeaviestDelivery_NoDeliveries_ReturnsNull()
@@ -73,5 +73,31 @@ namespace WasteManagement.Tests
             Assert.AreEqual(42, _center.HeaviestDelivery().WeightKg);
             Assert.AreEqual("H-003", _center.HeaviestDelivery().HouseholdId);
         }
+//11
+        [TestMethod]
+        public void TotalWeight_CheckingTotalWeight_ReturnsCorrectValue()
+        {
+            WasteDelivery delivery1 = new WasteDelivery("H-001", WasteType.Metal, 12);
+            WasteDelivery delivery2 = new WasteDelivery("H-001", WasteType.Metal, 52);
+            _center.AddDelivery(delivery1);
+            _center.AddDelivery(delivery2);
+            Assert.AreEqual(64, _center.TotalWeight("H-001"));
+
+        }
+        [TestMethod]
+        public void TotalWeightByType_CheckingTotalWeightByType_ReturnsCorrectValue()
+        {
+            WasteDelivery delivery1 = new WasteDelivery("H-001", WasteType.Paper, 0);
+            _center.AddDelivery(delivery1);
+            Assert.AreEqual(0, _center.TotalWeightByType(WasteType.Paper));
+        }
+        [TestMethod]
+        public void TotalFee_CheckingTotalFee_ReturnsNotNull()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Metal, 52);
+            _center.AddDelivery(delivery);
+            Assert.IsNotNull(_center.TotalFee("H-001"));
+        }
+
     }
 }
